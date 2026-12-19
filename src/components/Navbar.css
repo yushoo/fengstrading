@@ -103,8 +103,9 @@
   transform: scaleX(1);
 }
 
-/* CTA pill */
-.nav-cta {
+/* CTA pill (selector has to outrank ".navbar-links li a", which sets its own padding) */
+.navbar-links li .nav-cta {
+  display: block;
   background-color: var(--jade) !important;
   color: #fff !important;
   padding: 0.5rem 1.3rem;
@@ -149,7 +150,7 @@
   .navbar-links { gap: 1.25rem; }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 940px) {
   .hamburger { display: flex; }
 
   .navbar-links {

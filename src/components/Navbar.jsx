@@ -34,7 +34,7 @@ export default function Navbar() {
           <li><NavLink to="/gallery" onClick={() => setMenuOpen(false)}>Gallery</NavLink></li>
           <li><NavLink to="/shop" onClick={() => setMenuOpen(false)}>Shop</NavLink></li>
           <li><NavLink to="/news" onClick={() => setMenuOpen(false)}>News &amp; Events</NavLink></li>
-          <li><NavLink to="/builder" onClick={() => setMenuOpen(false)}>Webmaster</NavLink></li>
+          <li><NavLink to="/builder" onClick={() => setMenuOpen(false)}>The Website Guy</NavLink></li>
           <li>
             <NavLink to="/contact" className="nav-cta" onClick={() => setMenuOpen(false)}>
               Contact Us
