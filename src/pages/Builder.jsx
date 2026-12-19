@@ -5,7 +5,7 @@ export default function Builder() {
     <div className="builder-page">
       <div className="builder-card">
         <div className="builder-photo-wrap">
-          <img src="/website_builder.jpg" alt="Henry" className="builder-photo" />
+          <img src="/website_builder.webp" alt="Henry" className="builder-photo" />
         </div>
         <h1>Henry Feng</h1>
         <p className="builder-sub">Son of the owners. Website guy.</p>

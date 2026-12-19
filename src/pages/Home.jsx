@@ -33,7 +33,7 @@ export default function Home() {
               <img src="/fengs_trading_logo.jpg" alt="Feng's Trading logo" className="hero-bg-logo-full" />
             </div>
             <div className="hero-logo-card hero-large">
-              <img src="/parents-at-gemshow.jpg" alt="Feng's Trading family owners" className="hero-family-photo" />
+              <img src="/parents-at-gemshow.webp" alt="Feng's Trading family owners" className="hero-family-photo" />
             </div>
           </div>
         </div>
@@ -52,16 +52,16 @@ export default function Home() {
           </div>
           <div className="new-arrivals-grid">
             <div className="new-arrivals-card">
-              <img src="/dad-new-shipment.jpg" alt="Feng's Trading owner with a new shipment" />
+              <img src="/dad-new-shipment.webp" alt="Feng's Trading owner with a new shipment" />
               <div className="new-arrivals-label">Fresh Off the Truck</div>
             </div>
             <div className="new-arrivals-card">
-              <img src="/gemstones/amethyst/IMG_2720.jpeg" alt="Amethyst Faceted Nugget Strand" />
+              <img src="/gemstones/amethyst/IMG_2720.webp" alt="Amethyst Faceted Nugget Strand" />
               <span className="new-arrivals-badge">New</span>
               <div className="new-arrivals-label">Amethyst</div>
             </div>
             <div className="new-arrivals-card">
-              <img src="/gemstones/black-onyx/IMG_2734.jpeg" alt="Black Onyx Clover Strand" />
+              <img src="/gemstones/black-onyx/IMG_2734.webp" alt="Black Onyx Clover Strand" />
               <span className="new-arrivals-badge">New</span>
               <div className="new-arrivals-label">Black Onyx</div>
             </div>
@@ -124,19 +124,19 @@ export default function Home() {
           </div>
           <div className="preview-grid">
             <div className="preview-card">
-              <img src="/bracelets/collection_bracelets.jpg" alt="Crystal Bracelets" className="preview-card-img" />
+              <img src="/bracelets/collection_bracelets.webp" alt="Crystal Bracelets" className="preview-card-img" />
               <div className="preview-label">Crystal Bracelets</div>
             </div>
             <div className="preview-card">
-              <img src="/charms/jade_assorted_charms.jpg" alt="Jade Charms" className="preview-card-img" />
+              <img src="/charms/jade_assorted_charms.webp" alt="Jade Charms" className="preview-card-img" />
               <div className="preview-label">Jade Charms</div>
             </div>
             <div className="preview-card">
-              <img src="/pearls/pearls_1.jpg" alt="Pearls" className="preview-card-img" />
+              <img src="/pearls/pearls_1.webp" alt="Pearls" className="preview-card-img" />
               <div className="preview-label">Pearls</div>
             </div>
             <div className="preview-card">
-              <img src="/turquoise/turquoise_1.jpg" alt="Turquoise" className="preview-card-img" />
+              <img src="/turquoise/turquoise_1.webp" alt="Turquoise" className="preview-card-img" />
               <div className="preview-label">Turquoise</div>
             </div>
           </div>
@@ -183,7 +183,7 @@ export default function Home() {
           </div>
           <div className="about-snippet-visual">
             <img
-              src="/shop-overview.jpg"
+              src="/shop-overview.webp"
               alt="Inside Feng's Trading store"
               className="snippet-photo"
             />
@@ -213,7 +213,7 @@ export default function Home() {
           </div>
           <div className="family-photo">
             <img
-              src="/parents.jpg"
+              src="/parents.webp"
               alt="Feng's Trading family at the store"
               className="parents-photo"
             />
@@ -236,7 +236,7 @@ export default function Home() {
         <div className="container visit-inner">
           <div className="visit-photo">
             <img
-              src="/store-front-2.jpg"
+              src="/store-front-2.webp"
               alt="Feng's Trading storefront"
             />
           </div>
