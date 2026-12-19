@@ -3,18 +3,31 @@ import './Contact.css'
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | sending | sent | error
 
   function handleChange(e) {
     setForm({ ...form, [e.target.name]: e.target.value })
   }
 
-  function handleSubmit(e) {
+  // Netlify Forms receives this. The field names must match public/__forms.html,
+  // which is what Netlify reads at deploy time to know the form exists.
+  async function handleSubmit(e) {
     e.preventDefault()
-    // Replace this with a real form submission (e.g. Formspree, EmailJS)
-    console.log('Form submitted:', form)
-    setSent(true)
-    setForm({ name: '', email: '', message: '' })
+    const body = new URLSearchParams(new FormData(e.target)).toString()
+    setStatus('sending')
+    try {
+      const res = await fetch('/__forms.html', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body,
+      })
+      if (!res.ok) throw new Error(`Form submission failed: ${res.status}`)
+      setStatus('sent')
+      setForm({ name: '', email: '', message: '' })
+    } catch (err) {
+      console.error(err)
+      setStatus('error')
+    }
   }
 
   return (
@@ -68,12 +81,18 @@ export default function Contact() {
             <h2>Send a Message</h2>
             <div className="divider" style={{ margin: '0.75rem 0 1.5rem' }} />
 
-            {sent ? (
-              <div className="success-msg">
+            {status === 'sent' ? (
+              <div className="success-msg" role="status">
                 <p>✅ Thank you! We&apos;ll get back to you soon.</p>
               </div>
             ) : (
-              <form className="contact-form" onSubmit={handleSubmit}>
+              <form className="contact-form" name="contact" onSubmit={handleSubmit}>
+                <input type="hidden" name="form-name" value="contact" />
+                <input type="hidden" name="subject" value="New message from b2bead.com" />
+                {/* Spam trap: people never see this field, bots fill it in */}
+                <p hidden>
+                  <label>Leave this empty: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
+                </p>
                 <div className="form-group">
                   <label htmlFor="name">Your Name</label>
                   <input
@@ -110,8 +129,15 @@ export default function Contact() {
                     required
                   />
                 </div>
-                <button type="submit" className="btn btn-primary submit-btn">
-                  Send Message
+                {status === 'error' && (
+                  <p className="error-msg" role="alert">
+                    Sorry, your message didn&apos;t send. Please try again, call us
+                    at <a href="tel:7133399632">(713) 339-9632</a>, or
+                    email <a href="mailto:info@b2bead.com">info@b2bead.com</a>.
+                  </p>
+                )}
+                <button type="submit" className="btn btn-primary submit-btn" disabled={status === 'sending'}>
+                  {status === 'sending' ? 'Sending…' : 'Send Message'}
                 </button>
               </form>
             )}

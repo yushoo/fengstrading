@@ -6,7 +6,19 @@ function ScrollToTop() {
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
   return null
 }
+
+// The first page's title is already in its HTML (see vite.config.js); this keeps
+// it right as visitors move between pages.
+function PageTitle() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    const page = PAGES[pathname.replace(/\/+$/, '') || '/']
+    if (page) document.title = page.title
+  }, [pathname])
+  return null
+}
 import './App.css'
+import { PAGES } from './pageMeta'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Home from './pages/Home'
@@ -46,9 +58,9 @@ function App() {
             justifyContent: 'center',
             height: `${BANNER_HEIGHT}px`,
             position: 'relative',
-          }} className="wip-banner">
-            <span className="wip-banner-text wip-banner-full">🚧 Our website is a work in progress — more updates and images coming soon! (Last updated {__LAST_UPDATED__})</span>
-            <span className="wip-banner-text wip-banner-short">🚧 Work in progress · Updated {__LAST_UPDATED__}</span>
+          }} className="site-banner">
+            <span className="site-banner-text site-banner-full">🌱 This website is constantly being updated by one dude. (Updated {__LAST_UPDATED__})</span>
+            <span className="site-banner-text site-banner-short">🌱 Constantly being updated by one dude</span>
             <button
               onClick={() => setBannerVisible(false)}
               style={{
@@ -69,6 +81,7 @@ function App() {
         <Navbar />
       </div>
       <ScrollToTop />
+      <PageTitle />
       <main className="page" style={{ paddingTop: `${headerHeight}px` }}>
         <Routes>
           <Route path="/" element={<Home />} />
