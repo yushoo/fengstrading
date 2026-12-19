@@ -123,6 +123,7 @@
 }
 
 .error-msg {
+  margin-bottom: 1rem;
   background-color: #fdf0ee;
   border: 1px solid #e9b8b0;
   border-left: 4px solid #a32d2d;
