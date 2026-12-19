@@ -39,7 +39,7 @@ export default function About() {
           </div>
           <div className="about-photo-wrap">
             <img
-              src="/dad-sitting.jpg"
+              src="/dad-sitting.webp"
               alt="Founder with gemstones"
               className="about-photo"
             />
@@ -77,15 +77,15 @@ export default function About() {
           </div>
           <div className="gemshow-gallery">
             <div className="gemshow-item">
-              <img src="/gemshow.jpg" alt="Feng's Trading gem show booth" className="gemshow-photo" />
+              <img src="/gemshow.webp" alt="Feng's Trading gem show booth" className="gemshow-photo" />
               <p className="gemshow-caption">Our Gem Show Booth</p>
             </div>
             <div className="gemshow-item">
-              <img src="/gemshow2.jpg" alt="Feng's Trading gem show display" className="gemshow-photo" />
+              <img src="/gemshow2.webp" alt="Feng's Trading gem show display" className="gemshow-photo" />
               <p className="gemshow-caption">Quality Gemstones on Display</p>
             </div>
             <div className="gemshow-item">
-              <img src="/parents-at-gemshow.jpg" alt="Owners at gem show" className="gemshow-photo" />
+              <img src="/parents-at-gemshow.webp" alt="Owners at gem show" className="gemshow-photo" />
               <p className="gemshow-caption">Meet Us at the Shows</p>
             </div>
           </div>
