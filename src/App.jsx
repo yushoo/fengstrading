@@ -59,8 +59,8 @@ function App() {
             height: `${BANNER_HEIGHT}px`,
             position: 'relative',
           }} className="site-banner">
-            <span className="site-banner-text site-banner-full">🌱 Small family business since 2000. We&apos;re building this website ourselves, one piece at a time. (Updated {__LAST_UPDATED__})</span>
-            <span className="site-banner-text site-banner-short">🌱 Small family business, growing online</span>
+            <span className="site-banner-text site-banner-full">🌱 Small family business since 2000. This website is constantly being updated by one dude. (Updated {__LAST_UPDATED__})</span>
+            <span className="site-banner-text site-banner-short">🌱 Constantly being updated by one dude</span>
             <button
               onClick={() => setBannerVisible(false)}
               style={{
