@@ -222,6 +222,66 @@
   border: 1px solid var(--mint-mid);
 }
 
+/* Past shows (collapsible) */
+.ne-past-shows {
+  margin-top: 2rem;
+}
+
+.ne-past-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 1.5rem;
+  background: var(--sand-light);
+  border: 1.5px solid var(--peach);
+  border-radius: 16px;
+  font-weight: 700;
+  color: var(--text-dark);
+  cursor: pointer;
+  list-style: none;
+}
+
+.ne-past-summary::-webkit-details-marker { display: none; }
+
+.ne-past-summary::after {
+  content: '';
+  width: 9px;
+  height: 9px;
+  margin-left: auto;
+  border-right: 2px solid var(--jade);
+  border-bottom: 2px solid var(--jade);
+  transform: rotate(45deg);
+  transition: transform 0.2s ease;
+}
+
+.ne-past-shows[open] .ne-past-summary::after {
+  transform: rotate(-135deg);
+}
+
+.ne-past-summary:hover { border-color: var(--jade); }
+
+.ne-past-summary:focus-visible {
+  outline: 3px solid var(--jade);
+  outline-offset: 2px;
+}
+
+.ne-past-count {
+  background: var(--mint);
+  color: var(--jade-dark);
+  border-radius: 50px;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.ne-past-shows .ne-shows-list { margin-top: 1rem; }
+
+.ne-show-card-past .ne-date-block {
+  background: var(--sand-light);
+  border-color: var(--peach);
+}
+
+.ne-show-card-past .ne-date-month { color: var(--text-mid); }
+
 /* ── New Arrivals ───────────────────────────────────────────────────────────── */
 .ne-arrivals-section {
   background: var(--cream);
