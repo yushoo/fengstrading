@@ -44,7 +44,7 @@ export default function Home() {
         <div className="container">
           <div className="new-arrivals-top">
             <span className="new-arrivals-flag">Just In</span>
-            <span className="new-arrivals-note">🚚 This week&apos;s shipment has arrived</span>
+            <span className="new-arrivals-note">🚚 A look at recent arrivals</span>
           </div>
           <div className="new-arrivals-header">
             <h2>Just Landed in the Shop</h2>
@@ -52,7 +52,7 @@ export default function Home() {
           </div>
           <div className="new-arrivals-grid">
             <div className="new-arrivals-card">
-              <img src="/dad-new-shipment.jpg" alt="Feng's Trading owner with this week's shipment" />
+              <img src="/dad-new-shipment.jpg" alt="Feng's Trading owner with a new shipment" />
               <div className="new-arrivals-label">Fresh Off the Truck</div>
             </div>
             <div className="new-arrivals-card">
@@ -266,7 +266,14 @@ export default function Home() {
                 <span>(713) 339-9632</span>
               </div>
             </div>
-            <Link to="/contact" className="btn btn-primary">Get Directions</Link>
+            <a
+              href="https://www.google.com/maps/dir/?api=1&destination=Feng%27s+Trading%2C+6610+Harwin+Dr+%23118%2C+Houston%2C+TX+77036"
+              className="btn btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Get Directions
+            </a>
           </div>
         </div>
       </section>

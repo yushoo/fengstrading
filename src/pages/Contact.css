@@ -122,6 +122,26 @@
   font-size: 1rem;
 }
 
+.error-msg {
+  background-color: #fdf0ee;
+  border: 1px solid #e9b8b0;
+  border-left: 4px solid #a32d2d;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  color: #7a1f1f;
+}
+
+.error-msg a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
 /* ── Responsive ── */
 @media (max-width: 900px) {
   .contact-layout {
