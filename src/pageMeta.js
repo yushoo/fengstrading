@@ -27,7 +27,7 @@ export const PAGES = {
     description: "Visit Feng's Trading at 6610 Harwin Dr. #118, Houston, TX 77036. Open Mon–Fri 10am–5pm and Sat 11am–5pm. Call (713) 339-9632.",
   },
   '/builder': {
-    title: "Webmaster | Feng's Trading",
+    title: "The Website Guy | Feng's Trading",
     description: "About the person who runs the Feng's Trading website.",
   },
 }
