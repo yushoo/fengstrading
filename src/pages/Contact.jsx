@@ -88,6 +88,7 @@ export default function Contact() {
             ) : (
               <form className="contact-form" name="contact" onSubmit={handleSubmit}>
                 <input type="hidden" name="form-name" value="contact" />
+                <input type="hidden" name="subject" value="New message from b2bead.com" />
                 {/* Spam trap: people never see this field, bots fill it in */}
                 <p hidden>
                   <label>Leave this empty: <input name="bot-field" tabIndex={-1} autoComplete="off" /></label>
