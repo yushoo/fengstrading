@@ -2,9 +2,16 @@ import { useState, useEffect } from 'react'
 import { fetchAllSheetData } from '../utils/sheetsData'
 import './NewsEvents.css'
 
+// "2026-03-18" on its own is read as midnight UTC, which is the day before in US
+// time zones, so build sheet dates as local dates instead.
+function parseDate(dateStr) {
+  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(dateStr?.trim() ?? '')
+  return iso ? new Date(+iso[1], +iso[2] - 1, +iso[3]) : new Date(dateStr)
+}
+
 function formatDate(dateStr) {
   if (!dateStr) return ''
-  const d = new Date(dateStr)
+  const d = parseDate(dateStr)
   if (isNaN(d)) return dateStr
   return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
 }
@@ -17,7 +24,7 @@ function formatDateRange(start, end) {
 
 function getMonthDay(dateStr) {
   if (!dateStr) return { month: '', day: '' }
-  const d = new Date(dateStr)
+  const d = parseDate(dateStr)
   if (isNaN(d)) {
     const parts = dateStr.split(' ')
     return { month: parts[0] ?? '', day: parts[1]?.replace(',', '') ?? '' }
@@ -26,6 +33,62 @@ function getMonthDay(dateStr) {
     month: d.toLocaleDateString('en-US', { month: 'short' }),
     day: String(d.getDate()),
   }
+}
+
+// A show is past once it's marked "Past" or its last day is over, so finished
+// shows move down on their own even if nobody updates the sheet.
+function isPastShow(show) {
+  if (show['Status'] === 'Past') return true
+  if (show['Status'] !== 'Now' && show['Status'] !== 'Upcoming') return false
+  const today = new Date()
+  today.setHours(0, 0, 0, 0)
+  return parseDate(show['End Date'] || show['Start Date']) < today
+}
+
+function byStartDate(a, b) {
+  const da = parseDate(a['Start Date'])
+  const db = parseDate(b['Start Date'])
+  if (isNaN(da) && isNaN(db)) return 0
+  if (isNaN(da)) return 1
+  if (isNaN(db)) return -1
+  return da - db
+}
+
+function ShowCard({ show, past = false }) {
+  const { month, day } = getMonthDay(show['Start Date'])
+  return (
+    <li className={`ne-show-card${past ? ' ne-show-card-past' : ''}`}>
+      <div className="ne-date-block">
+        <span className="ne-date-month">{month}</span>
+        <span className="ne-date-day">{day}</span>
+      </div>
+      <div className="ne-show-info">
+        <h3 className="ne-show-name">{show['Event']}</h3>
+        <div className="ne-show-meta">
+          <span className="ne-show-venue">{show['Venue']}</span>
+          <span className="ne-show-sep">·</span>
+          <span className="ne-show-city">{show['City']}</span>
+          {show['Start Date'] && (
+            <>
+              <span className="ne-show-sep">·</span>
+              <span className="ne-show-dates">{formatDateRange(show['Start Date'], show['End Date'])}</span>
+            </>
+          )}
+        </div>
+        {show['Notes'] && (
+          <p className="ne-show-notes">{show['Notes']}</p>
+        )}
+      </div>
+      <div className="ne-show-tags">
+        {(show['Booth'] || show['Booth #']) && (
+          <span className="ne-tag ne-tag-booth">Booth {show['Booth'] || show['Booth #']}</span>
+        )}
+        {!past && (
+          <span className={`ne-tag ne-tag-${show['Status'].toLowerCase()}`}>{show['Status']}</span>
+        )}
+      </div>
+    </li>
+  )
 }
 
 export default function NewsEvents() {
@@ -43,16 +106,10 @@ export default function NewsEvents() {
   const updates = (data?.updates ?? []).filter(u => u['Show on Website']?.trim().toLowerCase() === 'yes')
 
   const activeShows = shows
-    .filter(s => s['Status'] === 'Now' || s['Status'] === 'Upcoming')
-    .sort((a, b) => {
-      const da = new Date(a['Start Date'])
-      const db = new Date(b['Start Date'])
-      if (isNaN(da) && isNaN(db)) return 0
-      if (isNaN(da)) return 1
-      if (isNaN(db)) return -1
-      return da - db
-    })
-  const currentShow = shows.find(s => s['Status'] === 'Now')
+    .filter(s => (s['Status'] === 'Now' || s['Status'] === 'Upcoming') && !isPastShow(s))
+    .sort(byStartDate)
+  const pastShows = shows.filter(isPastShow).sort((a, b) => byStartDate(b, a))
+  const currentShow = activeShows.find(s => s['Status'] === 'Now')
 
   return (
     <div className="news-events-page">
@@ -101,43 +158,19 @@ export default function NewsEvents() {
             <p className="ne-empty">No upcoming shows scheduled yet — check back soon!</p>
           ) : (
             <ul className="ne-shows-list">
-              {activeShows.map((show, i) => {
-                const { month, day } = getMonthDay(show['Start Date'])
-                return (
-                  <li key={i} className="ne-show-card">
-                    <div className="ne-date-block">
-                      <span className="ne-date-month">{month}</span>
-                      <span className="ne-date-day">{day}</span>
-                    </div>
-                    <div className="ne-show-info">
-                      <h3 className="ne-show-name">{show['Event']}</h3>
-                      <div className="ne-show-meta">
-                        <span className="ne-show-venue">{show['Venue']}</span>
-                        <span className="ne-show-sep">·</span>
-                        <span className="ne-show-city">{show['City']}</span>
-                        {show['Start Date'] && (
-                          <>
-                            <span className="ne-show-sep">·</span>
-                            <span className="ne-show-dates">{formatDateRange(show['Start Date'], show['End Date'])}</span>
-                          </>
-                        )}
-                      </div>
-                      {show['Notes'] && (
-                        <p className="ne-show-notes">{show['Notes']}</p>
-                      )}
-                    </div>
-                    <div className="ne-show-tags">
-                      {(show['Booth'] || show['Booth #']) && (
-                        <span className="ne-tag ne-tag-booth">Booth {show['Booth'] || show['Booth #']}</span>
-                      )}
-                      <span className={`ne-tag ne-tag-${(show['Status'] ?? 'upcoming').toLowerCase()}`}>
-                        {show['Status'] === 'Now' ? 'Now' : 'Upcoming'}
-                      </span>
-                    </div>
-                  </li>
-                )
-              })}
+              {activeShows.map((show, i) => <ShowCard key={i} show={show} />)}
             </ul>
+          )}
+
+          {pastShows.length > 0 && (
+            <details className="ne-past-shows">
+              <summary className="ne-past-summary">
+                Past Shows <span className="ne-past-count">{pastShows.length}</span>
+              </summary>
+              <ul className="ne-shows-list">
+                {pastShows.map((show, i) => <ShowCard key={i} show={show} past />)}
+              </ul>
+            </details>
           )}
         </div>
       </section>
